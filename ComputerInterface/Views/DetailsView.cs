@@ -25,7 +25,7 @@ internal class DetailsView : ComputerView {
     public override void OnViewShown(object[] arguments) {
         _name = GameInterfaceService.GetPeerName();
         _sessionName = GameInterfaceService.GetSessionName();
-        _playerCount = NetworkSystem.Instance.GlobalPlayerCount();
+        _playerCount = HowManyMonke.ThisMany == 12549 ? NetworkSystem.Instance.GlobalPlayerCount() : HowManyMonke.ThisMany;
         _playersBanned = GorillaComputer.instance.GetField<int>("usersBanned");
     }
 
@@ -33,8 +33,7 @@ internal class DetailsView : ComputerView {
         StringBuilder stringBuilder = new();
 
         stringBuilder.BeginColor("ffffff50").Append("== ").EndColor();
-        stringBuilder.Append("Details").BeginColor("ffffff50").Append(" ==").EndColor().AppendLine();
-        stringBuilder.Append("<size=40>Press any key to update page</size>").AppendLines(2);
+        stringBuilder.Append("Details").BeginColor("ffffff50").Append(" ==").EndColor().AppendLines(2);
 
         stringBuilder.BeginColor("ffffff50").Append("Name: ").EndColor();
         stringBuilder.Append($"<size=50>{_name}</size>").AppendLine();
