@@ -1,4 +1,3 @@
-use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -6,25 +5,22 @@ use zip::write::FileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
 fn main() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap()
-        .to_path_buf();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf();
 
     for loader in ["BepInEx", "MelonLoader"] {
-        for project in &["ComputerInterface", "ComputerInterface.Commands"] {
-            if let Err(error) = build_release(&root, project, loader) {
-                eprintln!("{}", error);
+        for project in ["ComputerInterface", "ComputerInterface.Commands"] {
+            if let Err(err) = build_release(&root, project, loader) {
+                eprintln!("{}", err);
                 std::process::exit(1);
             }
         }
 
         match zip_release(&root, loader) {
             Ok(path) => eprintln!("{}", path.display()),
-            Err(error) => {
-                eprintln!("{}", error);
+            Err(err) => {
+                eprintln!("{}", err);
                 std::process::exit(1);
-            }
+            },
         }
     }
 }
@@ -35,7 +31,7 @@ fn build_release(root: &Path, project: &str, loader: &str) -> Result<(), String>
     let status = Command::new("dotnet")
         .args(["build", csproj.to_str().unwrap(), "-c", loader])
         .status()
-        .map_err(|error| format!("{}", error))?;
+        .map_err(|err| err.to_string())?;
 
     if status.success() {
         Ok(())
@@ -46,10 +42,10 @@ fn build_release(root: &Path, project: &str, loader: &str) -> Result<(), String>
 
 fn zip_release(root: &Path, loader: &str) -> Result<PathBuf, String> {
     let release_dir = root.join("release");
-    fs::create_dir_all(&release_dir).map_err(|error| format!("{}", error))?;
+    std::fs::create_dir_all(&release_dir).map_err(|err| err.to_string())?;
 
     let zip_path = release_dir.join(format!("ComputerInterface-{}.zip", loader));
-    let file = fs::File::create(&zip_path).map_err(|error| format!("{}", error))?;
+    let file = std::fs::File::create(&zip_path).map_err(|err| err.to_string())?;
 
     let mut zip = ZipWriter::new(file);
     let options = FileOptions::<()>::default().compression_method(CompressionMethod::Deflated);
@@ -67,24 +63,20 @@ fn zip_release(root: &Path, loader: &str) -> Result<PathBuf, String> {
             .join(loader)
             .join("netstandard2.1")
             .join(format!("{}.dll", project));
-        let dll_bytes = fs::read(&dll_path).map_err(|error| format!("{}", error))?;
+        let dll_bytes = std::fs::read(&dll_path).map_err(|err| err.to_string())?;
 
         let dll_entry_name = format!("{}/{}.{}.dll", subfolder, project, loader);
-        zip.start_file(&dll_entry_name, options)
-            .map_err(|error| format!("{}", error))?;
-        zip.write_all(&dll_bytes)
-            .map_err(|error| format!("{}", error))?;
+        zip.start_file(&dll_entry_name, options).map_err(|err| err.to_string())?;
+        zip.write_all(&dll_bytes).map_err(|err| err.to_string())?;
     }
 
     let background_path = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets").join("background.png");
-    let background_bytes = fs::read(&background_path).map_err(|error| format!("{}", error))?;
+    let background_bytes = std::fs::read(&background_path).map_err(|err| err.to_string())?;
 
     let background_entry_name = format!("{}/background.png", subfolder);
-    zip.start_file(&background_entry_name, options)
-        .map_err(|error| format!("{}", error))?;
-    zip.write_all(&background_bytes)
-        .map_err(|error| format!("{}", error))?;
+    zip.start_file(&background_entry_name, options).map_err(|err| err.to_string())?;
+    zip.write_all(&background_bytes).map_err(|err| err.to_string())?;
 
-    zip.finish().map_err(|error| format!("{}", error))?;
+    zip.finish().map_err(|err| err.to_string())?;
     Ok(zip_path)
 }
