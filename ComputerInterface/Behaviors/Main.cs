@@ -117,13 +117,11 @@ public class Main : MonoBehaviourTick {
                 case SceneIndex.GT:
                     if (computerTerminal.gameObject.GetPath().Contains("VirtualStump_CustomMapLobby")) {
                         DestroyImmediate(betterComputerAsset);
-                    }
-                    else if (computerTerminal.gameObject.GetPath().Contains("SharedBlocksMapSelectLobby")) {
+                    } else if (computerTerminal.gameObject.GetPath().Contains("SharedBlocksMapSelectLobby")) {
                         betterComputerAsset.transform.localScale = Vector3.one * 1.03f;
                         betterComputerAsset.transform.localPosition = new Vector3(-0.004f, 0.369f, 0.792f);
                         betterComputerAsset.transform.localRotation = Quaternion.Euler(0f, 38f, 359f);
-                    }
-                    else {
+                    } else {
                         goto default;
                     }
                     break;
@@ -173,14 +171,13 @@ public class Main : MonoBehaviourTick {
 #endif
 
             if (NetworkSystem.Instance.WrongVersion) {
-                SwitchComputerView(_warningView, [ new WarningView.OutdatedWarning() ]);
+                SwitchComputerView(_warningView, [new WarningView.OutdatedWarning()]);
                 return;
             }
 
             _mainMenuView.ShowViewEntries(computerViewEntries);
             SwitchComputerView(_mainMenuView, null);
-        }
-        catch (Exception exception) {
+        } catch (Exception exception) {
             Logging.Error($"Computer Interface failed to successfully end initializing: {exception.Message}");
         }
 
@@ -227,8 +224,7 @@ public class Main : MonoBehaviourTick {
                         $"Computer Interface version {latestVersion} is now available!\n\nUpdate Type: {updateType}",
                         !updateType.ToString().Equals("Required"))
                 ]);
-        }
-        catch (Exception exception) {
+        } catch (Exception exception) {
             Logging.Error($"Computer Interface failed to check its version: {exception.Message}");
         }
     }
@@ -239,7 +235,7 @@ public class Main : MonoBehaviourTick {
 
         if (!InternetConnected && !_connectionError) {
             _connectionError = true;
-            SwitchComputerView(_warningView, [ new WarningView.NoInternetWarning() ]);
+            SwitchComputerView(_warningView, [new WarningView.NoInternetWarning()]);
             GameInterfaceService.Computer.UpdateFailureText("NO WIFI OR LAN CONNECTION DETECTED.");
         }
 
@@ -287,7 +283,7 @@ public class Main : MonoBehaviourTick {
     private void InitializeKeyboard(GorillaComputerTerminal computerTerminal) {
         _keyboardButtons = [];
 
-        Dictionary<string, EKeyboardButton> nameToEnum = new();
+        Dictionary<string, EKeyboardButton> nameToEnum = [];
 
         foreach (string enumString in Enum.GetNames(typeof(EKeyboardButton))) {
             string button = enumString.Replace("NUM", "").ToLower();
@@ -364,7 +360,7 @@ public class Main : MonoBehaviourTick {
     }
 
     private CustomKeyboardButton CreateKeyboardButton(GameObject prefab, string objectName, Vector3 offset, EKeyboardButton keyboardButton, string label = null, Color? color = null, Transform parent = null) {
-        GameObject newKey = Instantiate(prefab.gameObject, parent != null ? parent : prefab.transform.parent, true);
+        GameObject newKey = Instantiate(prefab.gameObject, parent ?? prefab.transform.parent, true);
         newKey.name = objectName;
         newKey.transform.localPosition += offset;
         newKey.transform.Find("Cube").GetComponent<MeshFilter>().mesh = _cubeMesh;
@@ -376,11 +372,9 @@ public class Main : MonoBehaviourTick {
 
         if (label.IsNullOrWhiteSpace()) {
             customKeyboardButton.InitializeCustomButton(keyboardButton);
-        }
-        else if (color.HasValue) {
+        } else if (color.HasValue) {
             customKeyboardButton.InitializeCustomButton(keyboardButton, keyTextMesh, label, color.Value);
-        }
-        else {
+        } else {
             customKeyboardButton.InitializeCustomButton(keyboardButton, keyTextMesh, label);
         }
 
@@ -400,8 +394,7 @@ public class Main : MonoBehaviourTick {
             CurrentComputerView.OnViewShown(arguments);
             await Task.Yield();
             CurrentComputerView.UpdateViewScreen();
-        }
-        catch (Exception exception) {
+        } catch (Exception exception) {
             Logging.Error($"Error while showing {CurrentComputerView.GetType().Name}: {exception.Message}");
         }
     }
@@ -423,8 +416,7 @@ public class Main : MonoBehaviourTick {
 
         try {
             CurrentComputerView?.OnButtonPressed(keyboardButton.KeyboardButton);
-        }
-        catch (Exception exception) {
+        } catch (Exception exception) {
             Logging.Error($"Error in OnButtonPressed for {keyboardButton.KeyboardButton} Button in {CurrentComputerView?.GetType().Name}: {exception.Message}");
         }
     }
@@ -452,8 +444,7 @@ public class Main : MonoBehaviourTick {
                 _ciConfig.BackgroundTexture = null;
                 computerScreenInfo.BackgroundTexture = _ciConfig.BackgroundTexture;
                 computerScreenInfo.Color = _ciConfig.ScreenBackgroundColor.Value;
-            }
-            else {
+            } else {
                 _ciConfig.BackgroundTexture = texture;
                 computerScreenInfo.Color = imageColor ?? _ciConfig.ScreenBackgroundColor.Value;
                 computerScreenInfo.BackgroundTexture = texture;

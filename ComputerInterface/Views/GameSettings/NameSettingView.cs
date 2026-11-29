@@ -55,8 +55,8 @@ internal class NameSettingView : ComputerView {
         switch (pressedButton) {
             case EKeyboardButton.Enter:
                 if (GameInterfaceService.Nametags) {
-                    (bool _, string failureMessage) setPeerName = GameInterfaceService.SetPeerName(_textInputHandler.Text);
-                    _failureMessage = setPeerName.failureMessage;
+                    (bool _, string failureMessage) = GameInterfaceService.SetPeerName(_textInputHandler.Text);
+                    _failureMessage = failureMessage;
                     UpdateViewScreen();
                 }
                 break;

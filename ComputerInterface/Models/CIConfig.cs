@@ -6,6 +6,7 @@ using UnityEngine;
 namespace ComputerInterface.Models;
 
 #if BEPINEX
+
 using System.Collections.Generic;
 using BepInEx.Configuration;
 
@@ -67,13 +68,13 @@ internal class CIConfig {
             Texture2D texture = new(2, 2);
             texture.LoadImage(File.ReadAllBytes(fileInfo.FullName));
             return texture;
-        }
-        catch (Exception) {
+        } catch (Exception) {
             Logging.Error("Couldn't load one of Computer Interface's textures");
             return null;
         }
     }
 }
+
 #elif MELONLOADER
 using MelonLoader;
 
@@ -106,11 +107,11 @@ internal class CIConfig {
             Texture2D texture = new(2, 2);
             texture.LoadImage(File.ReadAllBytes(fileInfo.FullName));
             return texture;
-        }
-        catch (Exception) {
+        } catch (Exception) {
             Logging.Error("Couldn't load one of Computer Interface's textures");
             return null;
         }
     }
 }
+
 #endif

@@ -8,11 +8,9 @@ namespace ComputerInterface.Behaviors.UI;
 public class UITextPageHandler : UIPageHandler {
     private string[] _lines;
 
-    public UITextPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) : base(previousButton, nextButton) {
-    }
+    public UITextPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) : base(previousButton, nextButton) { }
 
-    public UITextPageHandler() {
-    }
+    public UITextPageHandler() { }
 
     /// <summary>
     /// Sets the text for the pager

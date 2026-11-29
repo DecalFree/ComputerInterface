@@ -74,8 +74,7 @@ public class MainMenuView : ComputerView {
 
             if (info.GetType().Assembly == GetType().Assembly) {
                 _shownEntries.Add(viewEntry);
-            }
-            else {
+            } else {
                 customEntries.Add(viewEntry);
             }
         }

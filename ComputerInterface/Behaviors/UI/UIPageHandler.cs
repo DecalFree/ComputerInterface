@@ -37,15 +37,13 @@ public class UIPageHandler {
     private readonly EKeyboardButton _previousButton;
     private readonly EKeyboardButton _nextButton;
 
-
     public UIPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) {
         _previousButton = previousButton;
         _nextButton = nextButton;
         _useButtons = true;
     }
 
-    public UIPageHandler() {
-    }
+    public UIPageHandler() { }
 
     public bool HandleButtonPress(EKeyboardButton keyboardButton) {
         if (!_useButtons)

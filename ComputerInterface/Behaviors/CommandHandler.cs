@@ -20,7 +20,7 @@ public class CommandHandler : MonoBehaviour {
     public static CommandHandler Singleton { get; private set; }
     private readonly bool _initialized;
 
-    private readonly Dictionary<string, Command> _commands = new();
+    private readonly Dictionary<string, Command> _commands = [];
 
     public CommandHandler() {
         if (_initialized || Singleton != null && Singleton != this) {
@@ -108,12 +108,10 @@ public class CommandHandler : MonoBehaviour {
             try {
                 if (argumentType.IsEnum) {
                     arguments[i - 1] = Enum.Parse(argumentType, commandStrings[i], true);
-                }
-                else {
+                } else {
                     arguments[i - 1] = Convert.ChangeType(commandStrings[i], command.ArgumentTypes[i - 1]);
                 }
-            }
-            catch {
+            } catch {
                 messageString = "Incorrect arguments!\nArguments aren't in the correct format.";
                 return false;
             }

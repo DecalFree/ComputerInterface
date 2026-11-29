@@ -46,8 +46,7 @@ public class CustomKeyboardButton : GorillaTriggerBox {
         if (localizedTextComponent != null)
             Destroy(localizedTextComponent);
 
-        if (keyboardTextMesh != null)
-            keyboardTextMesh.text = text;
+        keyboardTextMesh?.text = text;
     }
 
     public void InitializeCustomButton(EKeyboardButton keyboardButton, TextMeshPro keyboardTextMesh, string text, Color buttonColor) {
@@ -61,12 +60,10 @@ public class CustomKeyboardButton : GorillaTriggerBox {
                 _material = new Material(Shader.Find("Legacy Shaders/Diffuse")) {
                     color = buttonColor
                 };
-            }
-            else {
+            } else {
                 baseRenderer.material.color = buttonColor;
             }
-        }
-        else {
+        } else {
             _material.color = buttonColor;
             _originalColor = buttonColor;
         }

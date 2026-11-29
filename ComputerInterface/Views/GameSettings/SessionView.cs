@@ -105,9 +105,9 @@ internal class SessionView : ComputerView {
                 _joinedSession = _textInputHandler.Text.ToUpper();
                 GameInterfaceService.Computer.roomFull = false;
                 GameInterfaceService.Computer.roomNotAllowed = false;
-                (bool isSuccessful, string failureMessage) joinSession = GameInterfaceService.JoinSession(_joinedSession);
-                _isSuccessful = joinSession.isSuccessful;
-                _failureMessage = joinSession.failureMessage;
+                (bool isSuccessful, string failureMessage) = GameInterfaceService.JoinSession(_joinedSession);
+                _isSuccessful = isSuccessful;
+                _failureMessage = failureMessage;
                 UpdateViewScreen();
                 break;
             case EKeyboardButton.Option1:

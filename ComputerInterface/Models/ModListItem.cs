@@ -37,8 +37,7 @@ internal class ModListItem {
     public void ToggleMod() {
         if (PluginInfo.Instance.enabled) {
             DisableMod();
-        }
-        else {
+        } else {
             EnableMod();
         }
     }

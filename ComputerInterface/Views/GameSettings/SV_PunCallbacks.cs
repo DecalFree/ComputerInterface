@@ -1,5 +1,4 @@
-﻿using System;
-using Photon.Pun;
+﻿using Photon.Pun;
 
 namespace ComputerInterface.Views.GameSettings;
 
@@ -7,13 +6,13 @@ internal class SV_PunCallbacks : MonoBehaviourPunCallbacks {
     public SessionView SessionView;
 
     public void Start() {
-        NetworkSystem.Instance.OnMultiplayerStarted += (Action) OnJoinedRoom;
-        NetworkSystem.Instance.OnReturnedToSinglePlayer += (Action) OnLeftRoom;
+        NetworkSystem.Instance.OnMultiplayerStarted += OnJoinedRoom;
+        NetworkSystem.Instance.OnReturnedToSinglePlayer += OnLeftRoom;
     }
 
     public void OnDestroy() {
-        NetworkSystem.Instance.OnMultiplayerStarted -= (Action) OnJoinedRoom;
-        NetworkSystem.Instance.OnReturnedToSinglePlayer -= (Action) OnLeftRoom;
+        NetworkSystem.Instance.OnMultiplayerStarted -= OnJoinedRoom;
+        NetworkSystem.Instance.OnReturnedToSinglePlayer -= OnLeftRoom;
     }
 
     public override void OnConnected() => SessionView.Redraw();

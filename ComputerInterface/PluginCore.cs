@@ -39,8 +39,7 @@ internal static class PluginCore {
                 typeof(CommandHandler)
             ];
             UnityEngine.Object.DontDestroyOnLoad(new GameObject($"{Constants.Name} v{Constants.Version} - {CurrentModLoader.LoaderName}", componentsToAdd));
-        }
-        catch (Exception exception) {
+        } catch (Exception exception) {
             Logging.Error($"Failed to successfully finish loading {Constants.Name}: {exception.Message}");
         }
     }

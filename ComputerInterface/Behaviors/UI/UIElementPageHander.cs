@@ -8,11 +8,9 @@ namespace ComputerInterface.Behaviors.UI;
 public class UIElementPageHandler<T> : UIPageHandler {
     private T[] _elements;
 
-    public UIElementPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) : base(previousButton, nextButton) {
-    }
+    public UIElementPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) : base(previousButton, nextButton) { }
 
-    public UIElementPageHandler() {
-    }
+    public UIElementPageHandler() { }
 
     /// <summary>
     /// Sets the elements for the pages

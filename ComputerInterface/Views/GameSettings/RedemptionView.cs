@@ -6,7 +6,6 @@ using ComputerInterface.Enumerations;
 using ComputerInterface.Extensions;
 using ComputerInterface.Models;
 using GorillaNetworking;
-using UnityEngine.PlayerLoop;
 
 namespace ComputerInterface.Views.GameSettings;
 
@@ -58,8 +57,7 @@ internal class RedemptionView : ComputerView {
                     }
                     CodeRedemption.Instance.HandleCodeRedemption(_textInputHandler.Text);
                     GameInterfaceService.RedemptionStatus = GorillaComputer.RedemptionResult.Checking;
-                }
-                else if (GameInterfaceService.RedemptionStatus != GorillaComputer.RedemptionResult.Success) {
+                } else if (GameInterfaceService.RedemptionStatus != GorillaComputer.RedemptionResult.Success) {
                     GameInterfaceService.RedemptionStatus = GorillaComputer.RedemptionResult.Empty;
                 }
 

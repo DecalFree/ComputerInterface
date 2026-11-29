@@ -40,8 +40,7 @@ internal class TroopView : ComputerView {
 
             stringBuilder.AppendLines(4).AppendClr($"* {(GameInterfaceService.TroopQueueActive ? "Press Option 2 for default queue." : "Press Option 1 for troop queue.")}", "ffffff50").AppendLine();
             stringBuilder.AppendClr("* Press Option 4 to leave your troop.", "ffffff50").AppendLine();
-        }
-        else {
+        } else {
             stringBuilder.BeginColor("ffffff50").Append("> ").EndColor().Append(_textInputHandler.Text).AppendClr("_", "ffffff50");
 
             stringBuilder.AppendLines(6).AppendClr("* Press Enter to join or create a troop.", "ffffff50").AppendLine();
@@ -65,8 +64,8 @@ internal class TroopView : ComputerView {
                 UpdateViewScreen();
                 break;
             case EKeyboardButton.Enter:
-                (bool isSuccessful, string failureMessage) joinTroop = GameInterfaceService.JoinTroop(_textInputHandler.Text);
-                _failureMessage = joinTroop.failureMessage;
+                (_, string failureMessage) = GameInterfaceService.JoinTroop(_textInputHandler.Text);
+                _failureMessage = failureMessage;
                 UpdateViewScreen();
                 break;
             case EKeyboardButton.Back:

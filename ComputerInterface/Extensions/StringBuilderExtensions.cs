@@ -40,7 +40,7 @@ public static class StringBuilderExtensions {
             return stringBuilder;
         }
 
-        public StringBuilder BeginMono(int spacing = 58) {
+        public StringBuilder BeginMono() {
             stringBuilder.Append("<mspace=58>");
             return stringBuilder;
         }
@@ -50,8 +50,8 @@ public static class StringBuilderExtensions {
             return stringBuilder;
         }
 
-        public StringBuilder AppendMono(string text, int spacing = 58) {
-            stringBuilder.BeginMono(spacing).Append(text).EndMono();
+        public StringBuilder AppendMono(string text) {
+            stringBuilder.BeginMono().Append(text).EndMono();
             return stringBuilder;
         }
 
