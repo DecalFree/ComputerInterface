@@ -24,7 +24,6 @@ internal class CreditsView : ComputerView {
     private string GetPage(int page) {
         string text = GameInterfaceService.CreditsGetPage.Invoke(GameInterfaceService.CreditsView, [page]) as string;
         string[] lines = text?.Split('\n');
-
         return string.Join("\n", lines.Take(lines.Length - 2));
     }
 

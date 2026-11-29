@@ -18,4 +18,7 @@ internal class Constants {
     public const string NullViewText = "CurrentComputerView is null.\n\nPlease refer to the Troubleshooting section in the README at: github.com/DecalFree/ComputerInterface";
 
     public const string APIEndpoint = "https://api.decalfree.com";
+
+    // https://tianjo.cc/goldentrophy/ComputerInterface
+    public const bool UsingTianjo = false;
 }

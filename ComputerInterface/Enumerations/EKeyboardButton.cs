@@ -43,6 +43,7 @@ public enum EKeyboardButton {
     Option2,
     Option3,
     Option4,
+    Messages,
     None,
 
     // Custom buttons

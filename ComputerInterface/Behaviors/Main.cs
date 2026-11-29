@@ -221,7 +221,7 @@ public class Main : MonoBehaviourTick {
                 SwitchComputerView(_warningView,
                 [
                     new WarningView.GeneralWarning(
-                        $"Computer Interface version {latestVersion} is now available!\n\nUpdate Type: {updateType}",
+                        $"{(!Constants.UsingTianjo ? string.Empty : "Depending on when Computer Interface was updated, there might not be a updated version from Tianjo.\n\n")}Computer Interface version {latestVersion} is now available!\n\nUpdate Type: {updateType}",
                         !updateType.ToString().Equals("Required"))
                 ]);
         } catch (Exception exception) {
@@ -273,9 +273,6 @@ public class Main : MonoBehaviourTick {
         computerTerminal.myFunctionText?.gameObject.SetActive(false);
         computerTerminal.myScreenText?.gameObject.SetActive(false);
 
-        // Computer Interface now loads too quickly, so we wait 3 milliseconds for the game itself to catch up. -DecalFree
-        await Task.Delay(3);
-
         InitializeKeyboard(computerTerminal);
         OnCustomTerminalPrepared?.Invoke(computerTerminal);
     }
@@ -320,13 +317,6 @@ public class Main : MonoBehaviourTick {
             customButton.InitializeCustomButton(keyboardButton, buttonTextMesh);
             _keyboardButtons.Add(customButton);
         }
-
-        MeshRenderer keyboardRenderer = _keyboardButtons[0].transform.parent?.parent?.parent?.GetComponent<MeshRenderer>();
-        keyboardRenderer ??= _keyboardButtons[0].transform.parent?.parent?.parent?.gameObject.GetComponent<MeshRenderer>();
-        keyboardRenderer ??= _keyboardButtons[0].transform.parent?.parent?.parent?.parent?.parent?.parent?.Find("Static/keyboard (1)")?.GetComponent<MeshRenderer>();
-
-        if (keyboardRenderer)
-            keyboardRenderer.material.color = new Color(0.3f, 0.3f, 0.3f);
 
         CustomKeyboardButton optionFourKey = _keyboardButtons.Last(x => x.KeyboardButton == EKeyboardButton.Option4);
         CustomKeyboardButton deleteKey = _keyboardButtons.Last(x => x.KeyboardButton == EKeyboardButton.Delete);
