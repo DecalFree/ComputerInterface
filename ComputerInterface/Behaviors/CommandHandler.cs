@@ -36,7 +36,7 @@ public class CommandHandler : MonoBehaviour {
 #elif MELONLOADER
         IEnumerable<Assembly> assemblies = MelonMod.RegisteredMelons.Select(melonMod => melonMod.GetType().Assembly).Distinct();
 #endif
-        IEnumerable<ICommandRegistrar> foundCommandRegistrars = assemblies.SelectMany(assembly => assembly.GetTypes())
+        IEnumerable<ICommandRegistrar> foundCommandRegistrars = assemblies.SelectMany(PluginCore.GetLoadableTypes)
             .Where(foundCommandRegistrar => typeof(ICommandRegistrar).IsAssignableFrom(foundCommandRegistrar) && !foundCommandRegistrar.IsInterface)
             .Select(commandRegistrarType => (ICommandRegistrar)Activator.CreateInstance(commandRegistrarType)).Where(commandRegistrar =>
                 commandRegistrars.All(existingEntry => existingEntry.GetType() != commandRegistrar.GetType()));

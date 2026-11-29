@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using ComputerInterface.Behaviors;
 using ComputerInterface.Loader;
 using ComputerInterface.Models;
@@ -41,6 +44,14 @@ internal static class PluginCore {
             UnityEngine.Object.DontDestroyOnLoad(new GameObject($"{Constants.Name} v{Constants.Version} - {CurrentModLoader.LoaderName}", componentsToAdd));
         } catch (Exception exception) {
             Logging.Error($"Failed to successfully finish loading {Constants.Name}: {exception.Message}");
+        }
+    }
+
+    public static IEnumerable<Type> GetLoadableTypes(Assembly assembly) {
+        try {
+            return assembly.GetTypes();
+        } catch (ReflectionTypeLoadException exception) {
+            return exception.Types.Where(type => type != null);
         }
     }
 }

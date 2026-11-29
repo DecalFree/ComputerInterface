@@ -84,7 +84,7 @@ public class Main : MonoBehaviourTick {
 #elif MELONLOADER
         IEnumerable<Assembly> assemblies = MelonMod.RegisteredMelons.Select(melonMod => melonMod.GetType().Assembly).Distinct();
 #endif
-        IEnumerable<IComputerViewEntry> foundViewEntries = assemblies.SelectMany(assembly => assembly.GetTypes())
+        IEnumerable<IComputerViewEntry> foundViewEntries = assemblies.SelectMany(PluginCore.GetLoadableTypes)
             .Where(foundEntry => typeof(IComputerViewEntry).IsAssignableFrom(foundEntry) && !foundEntry.IsInterface)
             .Select(entryType => (IComputerViewEntry)Activator.CreateInstance(entryType)).Where(viewEntry =>
                 computerViewEntries.All(existingEntry => existingEntry.GetType() != viewEntry.GetType()));
