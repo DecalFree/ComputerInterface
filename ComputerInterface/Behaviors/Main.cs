@@ -117,11 +117,12 @@ public class Main : MonoBehaviourTick {
                 case SceneIndex.GT:
                     if (computerTerminal.gameObject.GetPath().Contains("VirtualStump_CustomMapLobby")) {
                         DestroyImmediate(betterComputerAsset);
-                    } else if (computerTerminal.gameObject.GetPath().Contains("SharedBlocksMapSelectLobby")) {
+                    } else if (computerTerminal.gameObject.GetPath().Contains("SharedBlocksMapSelectLobby") || computerTerminal.gameObject.GetPath().Contains("SMB_Mall_To_FeaturedRoom")) {
                         betterComputerAsset.transform.localScale = Vector3.one * 1.03f;
                         betterComputerAsset.transform.localPosition = new Vector3(-0.004f, 0.369f, 0.792f);
                         betterComputerAsset.transform.localRotation = Quaternion.Euler(0f, 38f, 359f);
-                    } else {
+                    }
+                    else {
                         goto default;
                     }
                     break;
@@ -236,7 +237,7 @@ public class Main : MonoBehaviourTick {
         if (!InternetConnected && !_connectionError) {
             _connectionError = true;
             SwitchComputerView(_warningView, [new WarningView.NoInternetWarning()]);
-            GameInterfaceService.Computer.UpdateFailureText("NO WIFI OR LAN CONNECTION DETECTED.");
+            GameInterfaceService.Computer.UpdateFailureText("NO WIFI OR LAN CONNECTION DETECTED.", GorillaComputer.FailureScreen.Disconnected);
         }
 
         if (InternetConnected && _connectionError) {
