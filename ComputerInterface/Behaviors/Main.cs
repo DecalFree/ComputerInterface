@@ -121,8 +121,7 @@ public class Main : MonoBehaviourTick {
                         betterComputerAsset.transform.localScale = Vector3.one * 1.03f;
                         betterComputerAsset.transform.localPosition = new Vector3(-0.004f, 0.369f, 0.792f);
                         betterComputerAsset.transform.localRotation = Quaternion.Euler(0f, 38f, 359f);
-                    }
-                    else {
+                    } else {
                         goto default;
                     }
                     break;
