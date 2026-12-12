@@ -75,6 +75,8 @@ public class Main : MonoBehaviourTick {
             new GameSettingsEntry(),
             new CommandLineEntry(),
             new DetailsEntry(),
+            // new BananaMailEntry(),
+            // new BananaWarsEntry(),
 #if BEPINEX
             new ModListEntry()
 #endif
