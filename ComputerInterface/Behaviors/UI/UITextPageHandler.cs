@@ -25,7 +25,7 @@ public class UITextPageHandler : UIPageHandler {
     /// <param name="lines"></param>
     public void SetLines(string[] lines) {
         _lines = lines;
-        MaxPage = Mathf.CeilToInt((float)lines.Length / EntriesPerPage) - 1;
+        MaximumPage = Mathf.CeilToInt((float)lines.Length / EntriesPerPage) - 1;
         CurrentPage = 0;
         ItemsOnScreen = Math.Min(EntriesPerPage, _lines.Length);
     }

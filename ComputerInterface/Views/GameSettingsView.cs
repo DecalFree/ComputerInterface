@@ -20,7 +20,7 @@ public class GameSettingsView : ComputerView {
     private readonly UIElementPageHandler<Tuple<string, Type>> _pageHandler = new(EKeyboardButton.Left, EKeyboardButton.Right) {
         Footer = "<color=#ffffff50>{0}{1}        <align=\"right\"><margin-right=2em>page {2}/{3}</margin></align></color>",
         NextMark = "▼",
-        PrevMark = "▲",
+        PreviousMark = "▲",
         EntriesPerPage = 11
     };
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down, EKeyboardButton.Enter);
@@ -66,7 +66,7 @@ public class GameSettingsView : ComputerView {
 
         for (int i = 0; i < _pageHandler.EntriesPerPage - _pageHandler.ItemsOnScreen; i++)
             stringBuilder.AppendLine();
-        stringBuilder.Append($"<color=#ffffff50><align=\"center\"><  {_pageHandler.CurrentPage + 1}/{_pageHandler.MaxPage + 1}  ></align></color>");
+        stringBuilder.Append($"<color=#ffffff50><align=\"center\"><  {_pageHandler.CurrentPage + 1}/{_pageHandler.MaximumPage + 1}  ></align></color>");
 
         return stringBuilder.ToString();
     }

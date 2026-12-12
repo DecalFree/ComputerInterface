@@ -9,13 +9,13 @@ public class UISelectionHandler {
     public int CurrentSelectionIndex;
 
     /// <summary>
-    /// Min 0 indexed item.
+    /// Minimum 0 indexed item.
     /// This can stay on 0.
     /// </summary>
     public int MinimumIndex = 0;
 
     /// <summary>
-    /// Max 0 indexed item.
+    /// Maximum 0 indexed item.
     /// e.g. If you have two items this should be 1.
     /// </summary>
     public int MaximumIndex { get; set; }
@@ -78,8 +78,8 @@ public class UISelectionHandler {
         _endNormal = endNormal;
     }
 
-    public string GetIndicatedText(int index, int current, string text) {
-        if (index == current)
+    public string GetIndicatedText(int index, int currentIndex, string text) {
+        if (index == currentIndex)
             return _startSelected + text + _endSelected;
 
         return _startNormal + text + _endNormal;

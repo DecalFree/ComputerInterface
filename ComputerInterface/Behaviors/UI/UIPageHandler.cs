@@ -10,7 +10,7 @@ public class UIPageHandler {
     /// <summary>
     /// Last Page (0 indexed).
     /// </summary>
-    public int MaxPage { get; protected set; }
+    public int MaximumPage { get; protected set; }
 
     /// <summary>
     /// How many lines are allowed per page.
@@ -30,7 +30,7 @@ public class UIPageHandler {
     /// </summary>
     public string Footer = "{0} {2}/{3} {1}";
 
-    public string PrevMark = "<";
+    public string PreviousMark = "<";
     public string NextMark = ">";
 
     private readonly bool _useButtons;
@@ -67,7 +67,7 @@ public class UIPageHandler {
     /// </summary>
     /// <returns></returns>
     public void NextPage() {
-        if (CurrentPage < MaxPage)
+        if (CurrentPage < MaximumPage)
             CurrentPage++;
     }
 
@@ -113,5 +113,5 @@ public class UIPageHandler {
         stringBuilder.Append(GetFooter());
     }
 
-    private string GetFooter() => string.Format(Footer, CurrentPage > 0 ? PrevMark : " ", CurrentPage < MaxPage ? NextMark : " ", CurrentPage + 1, MaxPage + 1);
+    private string GetFooter() => string.Format(Footer, CurrentPage > 0 ? PreviousMark : " ", CurrentPage < MaximumPage ? NextMark : " ", CurrentPage + 1, MaximumPage + 1);
 }

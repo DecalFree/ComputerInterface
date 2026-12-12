@@ -18,13 +18,13 @@ public class UIElementPageHandler<T> : UIPageHandler {
     /// <param name="elements"></param>
     public void SetElements(T[] elements) {
         _elements = elements;
-        MaxPage = Mathf.CeilToInt((float)elements.Length / EntriesPerPage) - 1;
+        MaximumPage = Mathf.CeilToInt((float)elements.Length / EntriesPerPage) - 1;
         CurrentPage = 0;
         ItemsOnScreen = Math.Min(EntriesPerPage, _elements.Length);
     }
 
     /// <summary>
-    /// iterates through the elements of the given page and returns them with the callback.
+    /// Iterates through the elements of the given page and returns them with the callback.
     /// </summary>
     /// <param name="page"></param>
     /// <param name="elementCallback">Callback with (Element T, Index i)</param>
@@ -38,7 +38,7 @@ public class UIElementPageHandler<T> : UIPageHandler {
     }
 
     /// <summary>
-    /// iterates through the elements of the current page and returns them with the callback.
+    /// Iterates through the elements of the current page and returns them with the callback.
     /// </summary>
     /// <param name="elementCallback">Callback with (Element T, Index i)</param>
     public void EnumerateElements(Action<T, int> elementCallback) {
