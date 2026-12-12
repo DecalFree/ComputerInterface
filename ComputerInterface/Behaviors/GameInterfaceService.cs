@@ -24,6 +24,8 @@ public static class GameInterfaceService {
 
     public static bool IsPeerInVirtualStump => Computer.IsPlayerInVirtualStump();
 
+    public static bool IsPeerSubscribedToGTFC => SubscriptionManager.LocalSubscriptionDetails().active;
+
     private static bool IsNameAllowed(string name) => Computer.CheckAutoBanListForName(name);
 
     public static void InitializeNoobMaterial(Color peerColor) {
