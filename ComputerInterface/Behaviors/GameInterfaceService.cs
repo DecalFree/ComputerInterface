@@ -13,6 +13,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace ComputerInterface.Behaviors;
 
+// TODO: Add functionality to toggle the gold nametag GTFC users get access to.
 public static class GameInterfaceService {
     public static GorillaComputer Computer => GorillaComputer.instance;
 
