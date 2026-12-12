@@ -17,16 +17,15 @@ internal class DetailsEntry : IComputerViewEntry {
 
 internal class DetailsView : ComputerView {
     private string _name;
-    private string _sessionName;
-
     private int _playerCount;
     private int _playersBanned;
+    private string _sessionName;
 
     public override void OnViewShown(object[] arguments) {
         _name = GameInterfaceService.GetPeerName();
-        _sessionName = GameInterfaceService.GetSessionName();
         _playerCount = HowManyMonke.ThisMany == 12549 ? NetworkSystem.Instance.GlobalPlayerCount() : HowManyMonke.ThisMany;
         _playersBanned = GorillaComputer.instance.GetField<int>("usersBanned");
+        _sessionName = GameInterfaceService.GetSessionName();
     }
 
     protected override string GetViewText() {
@@ -38,7 +37,7 @@ internal class DetailsView : ComputerView {
         stringBuilder.BeginColor("ffffff50").Append("Name: ").EndColor();
         stringBuilder.Append($"<size=50>{_name}</size>").AppendLine();
         stringBuilder.BeginColor("ffffff50").Append("Display Name: ").EndColor();
-        stringBuilder.Append($"<size=50>{GorillaTagger.Instance.offlineVRRig.NormalizeName(true, _name).ToUpper()}</size>").AppendLines(3);
+        stringBuilder.Append($"<size=50>{GorillaTagger.Instance.offlineVRRig.NormalizeName(true, _name).ToUpperInvariant()}</size>").AppendLines(3);
 
         stringBuilder.BeginColor("ffffff50").Append("Players Online: ").EndColor();
         stringBuilder.Append($"<size=50>{_playerCount}</size>").AppendLine();
@@ -55,9 +54,6 @@ internal class DetailsView : ComputerView {
         switch (pressedButton) {
             case EKeyboardButton.Back:
                 ReturnToMainMenu();
-                break;
-            default:
-                UpdateViewScreen();
                 break;
         }
     }

@@ -37,20 +37,25 @@ public enum EKeyboardButton {
     B,
     N,
     M,
+    Messages,
+    None,
+
+    #region Function Buttons
+
     Delete,
     Enter,
     Option1,
     Option2,
     Option3,
     Option4,
-    Messages,
-    None,
 
-    // Custom buttons
+    // Custom Buttons
     Left,
     Right,
     Down,
     Up,
     Space,
     Back
+
+    #endregion
 }

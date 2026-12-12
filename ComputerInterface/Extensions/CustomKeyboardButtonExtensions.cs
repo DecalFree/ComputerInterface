@@ -6,7 +6,7 @@ public static class CustomKeyboardButtonExtensions {
     extension(EKeyboardButton keyboardButton) {
         public bool IsFunctionKey() {
             uint index = (uint)keyboardButton;
-            return index is > 35 and < 47;
+            return index is > 37 and < 49;
         }
 
         public bool IsNumberKey() {
@@ -14,18 +14,18 @@ public static class CustomKeyboardButtonExtensions {
             return index <= 9;
         }
 
-        public bool TryParseNumber(out int num) {
+        public bool TryParseNumber(out int number) {
             if (keyboardButton.IsNumberKey()) {
-                num = (int)keyboardButton;
+                number = (int)keyboardButton;
                 return true;
             }
 
-            num = 0;
+            number = 0;
             return false;
         }
 
         public bool InRange(char from, char to) {
-            char chr = keyboardButton.ToString().ToLower()[0];
+            char chr = keyboardButton.ToString().ToLowerInvariant()[0];
             return chr >= from && chr <= to;
         }
     }

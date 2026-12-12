@@ -9,7 +9,7 @@ namespace ComputerInterface.Views.GameSettings;
 
 internal class VoiceSettingView : ComputerView {
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = 2
+        MaximumIndex = 2
     };
 
     public VoiceSettingView() => _selectionHandler.ConfigureSelectionIndicator($"<color=#{PrimaryColor}> ></color> ", "", "   ", "");

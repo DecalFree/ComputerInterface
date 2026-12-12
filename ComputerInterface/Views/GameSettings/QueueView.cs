@@ -18,7 +18,7 @@ internal class QueueView : ComputerView {
     ];
 
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = Queues.Count - 1
+        MaximumIndex = Queues.Count - 1
     };
 
     public QueueView() => _selectionHandler.ConfigureSelectionIndicator($"<color=#{PrimaryColor}> ></color> ", "", "   ", "");
@@ -26,7 +26,7 @@ internal class QueueView : ComputerView {
     public override void OnViewShown(object[] arguments) {
         string prefsQueue = GameInterfaceService.Queue;
 
-        Tuple<string, string, string> queue = Queues.FirstOrDefault(q => string.Equals(q.Item1, prefsQueue, StringComparison.CurrentCultureIgnoreCase)) ?? Queues.FirstOrDefault(q => q.Item1 == "Default");
+        Tuple<string, string, string> queue = Queues.FirstOrDefault(queue => string.Equals(queue.Item1, prefsQueue, StringComparison.CurrentCultureIgnoreCase)) ?? Queues.FirstOrDefault(queue => queue.Item1 == "Default");
 
         _selectionHandler.CurrentSelectionIndex = Queues.IndexOf(queue);
         if (!GameInterfaceService.IsInTroop)

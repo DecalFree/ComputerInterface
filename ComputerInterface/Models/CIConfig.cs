@@ -76,6 +76,7 @@ internal class CIConfig {
 }
 
 #elif MELONLOADER
+
 using MelonLoader;
 
 internal class CIConfig {

@@ -13,7 +13,7 @@ public class UIElementPageHandler<T> : UIPageHandler {
     public UIElementPageHandler() { }
 
     /// <summary>
-    /// Sets the elements for the pages
+    /// Sets the elements for the pages.
     /// </summary>
     /// <param name="elements"></param>
     public void SetElements(T[] elements) {
@@ -24,8 +24,7 @@ public class UIElementPageHandler<T> : UIPageHandler {
     }
 
     /// <summary>
-    /// iterates through the elements of the given page
-    /// and returns them with the callback
+    /// iterates through the elements of the given page and returns them with the callback.
     /// </summary>
     /// <param name="page"></param>
     /// <param name="elementCallback">Callback with (Element T, Index i)</param>
@@ -39,8 +38,7 @@ public class UIElementPageHandler<T> : UIPageHandler {
     }
 
     /// <summary>
-    /// iterates through the elements of the current page
-    /// and returns them with the callback
+    /// iterates through the elements of the current page and returns them with the callback.
     /// </summary>
     /// <param name="elementCallback">Callback with (Element T, Index i)</param>
     public void EnumerateElements(Action<T, int> elementCallback) {
@@ -53,13 +51,13 @@ public class UIElementPageHandler<T> : UIPageHandler {
     }
 
     /// <summary>
-    /// Gets the elements for the given page
+    /// Gets the elements for the given page.
     /// </summary>
     /// <param name="page"></param>
     /// <returns></returns>
     public T[] GetElementsForPage(int page) {
         if (_elements == null) {
-            Logging.Error("Elements are not set yet\nPlease set the lines first");
+            Logging.Error("Elements are not set yet. Please set the lines first.");
             return null;
         }
 

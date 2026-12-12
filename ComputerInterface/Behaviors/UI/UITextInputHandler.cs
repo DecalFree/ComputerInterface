@@ -7,19 +7,18 @@ namespace ComputerInterface.Behaviors.UI;
 public class UITextInputHandler {
     public string Text;
 
-    public bool IsValid => Validator != null && Validator.Invoke(Text);
-
     public Func<string, bool> Validator;
 
-    public bool HandleButtonPress(EKeyboardButton keyboardButton) {
-        if (keyboardButton == EKeyboardButton.Delete) {
-            DeleteChar();
-            return true;
-        }
+    public bool IsValid => Validator != null && Validator.Invoke(Text);
 
-        if (keyboardButton == EKeyboardButton.Space) {
-            AddSpace();
-            return true;
+    public bool HandleButtonPress(EKeyboardButton keyboardButton) {
+        switch (keyboardButton) {
+            case EKeyboardButton.Delete:
+                DeleteChar();
+                return true;
+            case EKeyboardButton.Space:
+                AddSpace();
+                return true;
         }
 
         if (keyboardButton.IsFunctionKey())
@@ -30,8 +29,8 @@ public class UITextInputHandler {
     }
 
     private void TypeChar(EKeyboardButton keyboardButton) {
-        if (keyboardButton.TryParseNumber(out int num)) {
-            Text += num;
+        if (keyboardButton.TryParseNumber(out int number)) {
+            Text += number;
             return;
         }
 

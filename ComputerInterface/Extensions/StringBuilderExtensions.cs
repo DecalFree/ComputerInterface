@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using UnityEngine;
 
 namespace ComputerInterface.Extensions;
 
@@ -7,10 +8,9 @@ public static class StringBuilderExtensions {
         public StringBuilder AppendClr(string text, string color) => stringBuilder.BeginColor(color).Append(text).EndColor();
 
         /// <summary>
-        /// Writes a string with the specified color
+        /// Writes a string with the specified color.
         /// </summary>
-        /// <param name="stringBuilder">the string to print</param>
-        /// <param name="color">the hex color (doesn't have to start with '#')</param>
+        /// <param name="color">The hex color. (It doesn't have to start with '#'.)</param>
         /// <returns></returns>
         public StringBuilder BeginColor(string color) {
             if (color[0] != '#')
@@ -18,7 +18,7 @@ public static class StringBuilderExtensions {
             return stringBuilder.Append($"<color={color}>");
         }
 
-        public StringBuilder BeginColor(UnityEngine.Color color) => stringBuilder.BeginColor(UnityEngine.ColorUtility.ToHtmlStringRGB(color));
+        public StringBuilder BeginColor(Color color) => stringBuilder.BeginColor(ColorUtility.ToHtmlStringRGB(color));
 
         public StringBuilder EndColor() => stringBuilder.Append("</color>");
 
@@ -28,15 +28,15 @@ public static class StringBuilderExtensions {
 
         public StringBuilder BeginCenter() => stringBuilder.BeginAlign("center");
 
-        public StringBuilder Repeat(string toRepeat, int repeatNum) {
-            for (int i = 0; i < repeatNum; i++)
+        public StringBuilder Repeat(string toRepeat, int repeatNumber) {
+            for (int i = 0; i < repeatNumber; i++)
                 stringBuilder.Append(toRepeat);
 
             return stringBuilder;
         }
 
-        public StringBuilder AppendLines(int numOfLines) {
-            stringBuilder.Repeat("\n", numOfLines);
+        public StringBuilder AppendLines(int numberOfLines) {
+            stringBuilder.Repeat("\n", numberOfLines);
             return stringBuilder;
         }
 

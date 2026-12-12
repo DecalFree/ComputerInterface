@@ -151,7 +151,7 @@ public static class GameInterfaceService {
             "NONE" => ETurnType.None,
             _ => throw new ArgumentOutOfRangeException()
         };
-        set => GorillaSnapTurn.UpdateAndSaveTurnType(value.ToString().ToUpper());
+        set => GorillaSnapTurn.UpdateAndSaveTurnType(value.ToString().ToUpperInvariant());
     }
 
     public static int TurnFactor {
@@ -301,7 +301,7 @@ public static class GameInterfaceService {
     public static void JoinGroupMap(int map) {
         map = Mathf.Min(AllowedMapsToJoin.Length - 1, map);
 
-        Computer.groupMapJoin = AllowedMapsToJoin[map].ToUpper();
+        Computer.groupMapJoin = AllowedMapsToJoin[map].ToUpperInvariant();
         Computer.groupMapJoinIndex = map;
         PlayerPrefs.SetString("groupMapJoin", Computer.groupMapJoin);
         PlayerPrefs.SetInt("groupMapJoinIndex", Computer.groupMapJoinIndex);

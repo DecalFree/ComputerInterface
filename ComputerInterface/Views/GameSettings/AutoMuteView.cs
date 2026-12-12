@@ -9,7 +9,7 @@ namespace ComputerInterface.Views.GameSettings;
 
 internal class AutoMuteView : ComputerView {
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = 2
+        MaximumIndex = 2
     };
 
     public AutoMuteView() => _selectionHandler.ConfigureSelectionIndicator($"<color=#{PrimaryColor}> ></color> ", "", "   ", "");

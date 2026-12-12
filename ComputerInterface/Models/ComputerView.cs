@@ -30,8 +30,7 @@ public abstract class ComputerView {
     /// <summary>
     /// Gets called when a ComputerView is shown.
     /// </summary>
-    public virtual void OnViewShown(object[] arguments) {
-    }
+    public virtual void OnViewShown(object[] arguments) { }
 
     /// <summary>
     /// Tells the computer what text should appear on the screen.
@@ -42,8 +41,7 @@ public abstract class ComputerView {
     /// Gets called when a button is pressed on the keyboard.
     /// </summary>
     /// <param name="pressedButton">The pressed button on the keyboard.</param>
-    public virtual void OnButtonPressed(EKeyboardButton pressedButton) {
-    }
+    public virtual void OnButtonPressed(EKeyboardButton pressedButton) { }
 
     /// <summary>
     /// Switch to another ComputerView.

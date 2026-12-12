@@ -9,7 +9,7 @@ namespace ComputerInterface.Views.GameSettings;
 
 internal class TurnSettingView : ComputerView {
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = 2
+        MaximumIndex = 2
     };
 
     private int _turnFactor = 4;
@@ -50,9 +50,10 @@ internal class TurnSettingView : ComputerView {
                     UpdateViewScreen();
                     return;
                 }
-                if (pressedButton.TryParseNumber(out int num)) {
-                    _turnFactor = num;
-                    GameInterfaceService.TurnFactor = num;
+
+                if (pressedButton.TryParseNumber(out int number)) {
+                    _turnFactor = number;
+                    GameInterfaceService.TurnFactor = number;
                     UpdateViewScreen();
                 }
                 break;

@@ -79,7 +79,7 @@ public class MainMenuView : ComputerView {
             }
         }
         _shownEntries.AddRange(customEntries);
-        _selectionHandler.MaxIndex = _shownEntries.Count - 1;
+        _selectionHandler.MaximumIndex = _shownEntries.Count - 1;
         _pageHandler.SetElements([.. _shownEntries]);
     }
 
@@ -114,15 +114,14 @@ public class MainMenuView : ComputerView {
     }
 
     public override void OnButtonPressed(EKeyboardButton pressedButton) {
-        if (_selectionHandler.HandleButtonPress(pressedButton)) {
-            UpdateViewScreen();
-            return;
-        }
-
         switch (pressedButton) {
             case EKeyboardButton.Option1:
                 if (NetworkSystem.Instance.InRoom)
                     GameInterfaceService.ReturnToSinglePlayer();
+                break;
+            default:
+                if (_selectionHandler.HandleButtonPress(pressedButton))
+                    UpdateViewScreen();
                 break;
         }
     }

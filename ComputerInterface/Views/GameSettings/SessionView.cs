@@ -102,7 +102,7 @@ internal class SessionView : ComputerView {
                 ShowView<GameSettingsView>();
                 break;
             case EKeyboardButton.Enter:
-                _joinedSession = _textInputHandler.Text.ToUpper();
+                _joinedSession = _textInputHandler.Text.ToUpperInvariant();
                 GameInterfaceService.Computer.roomFull = false;
                 GameInterfaceService.Computer.roomNotAllowed = false;
                 (bool isSuccessful, string failureMessage) = GameInterfaceService.JoinSession(_joinedSession);

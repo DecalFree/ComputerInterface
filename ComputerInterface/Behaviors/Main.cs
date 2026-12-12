@@ -222,7 +222,7 @@ public class Main : MonoBehaviourTick {
                 [
                     new WarningView.GeneralWarning(
                         $"{(!Constants.UsingTianjo ? string.Empty : "Depending on when Computer Interface was updated, there might not be a updated version from Tianjo.\n\n")}Computer Interface version {latestVersion} is now available!\n\nUpdate Type: {updateType}",
-                        !updateType.ToString().Equals("Required"))
+                        updateType.ToString().Equals("Required"))
                 ]);
         } catch (Exception exception) {
             Logging.Error($"Computer Interface failed to check its version: {exception.Message}");
@@ -246,7 +246,7 @@ public class Main : MonoBehaviourTick {
         }
     }
 
-    public async void PrepareCustomTerminal(GorillaComputerTerminal computerTerminal) {
+    public void PrepareCustomTerminal(GorillaComputerTerminal computerTerminal) {
         if (!_initializedTerminals.Add(computerTerminal))
             return;
 
@@ -283,14 +283,14 @@ public class Main : MonoBehaviourTick {
         Dictionary<string, EKeyboardButton> nameToEnum = [];
 
         foreach (string enumString in Enum.GetNames(typeof(EKeyboardButton))) {
-            string button = enumString.Replace("NUM", "").ToLower();
+            string button = enumString.Replace("NUM", "").ToLowerInvariant();
             nameToEnum.Add(button, Enum.Parse<EKeyboardButton>(enumString));
         }
 
         GorillaKeyboardButton[] buttonArray = computerTerminal.GetComponentsInChildren<GorillaKeyboardButton>(true);
 
         foreach (GorillaKeyboardButton button in buttonArray) {
-            switch (button.characterString.ToLower()) {
+            switch (button.characterString.ToLowerInvariant()) {
                 case "up" or "down" or "":
                     DestroyImmediate(button.gameObject);
 
@@ -301,14 +301,13 @@ public class Main : MonoBehaviourTick {
                     break;
             }
 
-            if (!nameToEnum.TryGetValue(button.characterString.ToLower(), out EKeyboardButton keyboardButton))
+            if (!nameToEnum.TryGetValue(button.characterString.ToLowerInvariant(), out EKeyboardButton keyboardButton))
                 continue;
 
             if (FindText(button.gameObject) is not { } buttonTextMesh)
                 continue;
 
             CustomKeyboardButton customButton = button.gameObject.AddComponent<CustomKeyboardButton>();
-            customButton.isFunctionKey = button.functionKey;
             customButton.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
 
             button.transform.GetChild(0).GetComponent<MeshFilter>().mesh = _cubeMesh;
@@ -340,7 +339,6 @@ public class Main : MonoBehaviourTick {
     }
 
     private TextMeshPro FindText(GameObject button) {
-        // Logging.Info($"Replacing key {button.name} / {name}");
         if (button.GetComponent<TextMeshPro>() is { } text)
             return text;
 

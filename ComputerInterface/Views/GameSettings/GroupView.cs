@@ -9,7 +9,7 @@ namespace ComputerInterface.Views.GameSettings;
 
 internal class GroupView : ComputerView {
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = GameInterfaceService.AllowedMapsToJoin.Length - 1,
+        MaximumIndex = GameInterfaceService.AllowedMapsToJoin.Length - 1,
         CurrentSelectionIndex = 0
     };
 

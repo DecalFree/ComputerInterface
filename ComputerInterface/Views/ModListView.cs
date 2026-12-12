@@ -36,7 +36,7 @@ internal class ModListView : ComputerView {
         ];
 
         _selectionHandler = new UISelectionHandler(EKeyboardButton.Up, EKeyboardButton.Down, EKeyboardButton.Enter) {
-            MaxIndex = _plugins.Length - 1
+            MaximumIndex = _plugins.Length - 1
         };
         _selectionHandler.OnSelected += SelectMod;
         _selectionHandler.ConfigureSelectionIndicator($"<color=#{PrimaryColor}>> </color>", "", "  ", "");

@@ -11,9 +11,6 @@ public class CustomKeyboardButton : GorillaTriggerBox {
     private Color _pressedColor = new(0.5f, 0.5f, 0.5f);
 
     public EKeyboardButton KeyboardButton { get; private set; }
-    public TextMeshPro KeyboardTextMesh { get; private set; }
-
-    public bool isFunctionKey;
 
     private bool _isOnCooldown;
 
@@ -32,7 +29,6 @@ public class CustomKeyboardButton : GorillaTriggerBox {
 
     public void InitializeCustomButton(EKeyboardButton keyboardButton, TextMeshPro keyboardTextMesh = null) {
         KeyboardButton = keyboardButton;
-        KeyboardTextMesh = keyboardTextMesh;
 
         if (_collider != null && !_collider.enabled)
             _collider.enabled = true;
@@ -46,7 +42,7 @@ public class CustomKeyboardButton : GorillaTriggerBox {
         if (localizedTextComponent != null)
             Destroy(localizedTextComponent);
 
-        keyboardTextMesh?.text = text;
+        keyboardTextMesh.text = text;
     }
 
     public void InitializeCustomButton(EKeyboardButton keyboardButton, TextMeshPro keyboardTextMesh, string text, Color buttonColor) {

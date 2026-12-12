@@ -10,10 +10,10 @@ namespace ComputerInterface.Views.GameSettings;
 
 internal class ColorSettingView : ComputerView {
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = 2
+        MaximumIndex = 2
     };
     private readonly UISelectionHandler _columnSelectionHandler = new(EKeyboardButton.Left, EKeyboardButton.Right) {
-        MaxIndex = 2
+        MaximumIndex = 2
     };
 
     private Color _peerColor;
@@ -23,9 +23,9 @@ internal class ColorSettingView : ComputerView {
     private string _greenString = "255";
     private string _blueString = "255";
 
-    private void DrawValue(StringBuilder stringBuilder, string value, int lineNum) {
+    private void DrawValue(StringBuilder stringBuilder, string value, int lineNumber) {
         for (int i = 0; i < 3; i++) {
-            if (_columnSelectionHandler.CurrentSelectionIndex == i && lineNum == _selectionHandler.CurrentSelectionIndex) {
+            if (_columnSelectionHandler.CurrentSelectionIndex == i && lineNumber == _selectionHandler.CurrentSelectionIndex) {
                 stringBuilder.BeginColor(PrimaryColor).Append(value[i]).EndColor();
                 continue;
             }
@@ -34,7 +34,7 @@ internal class ColorSettingView : ComputerView {
         }
     }
 
-    private void SetValOnString(ref string str, int column, char chr) {
+    private void SetValueOnString(ref string str, int column, char chr) {
         char[] ch = str.ToCharArray();
         ch[column] = chr;
         str = new string(ch);
@@ -93,13 +93,13 @@ internal class ColorSettingView : ComputerView {
 
                     switch (line) {
                         case 0:
-                            SetValOnString(ref _redString, column, numChar);
+                            SetValueOnString(ref _redString, column, numChar);
                             break;
                         case 1:
-                            SetValOnString(ref _greenString, column, numChar);
+                            SetValueOnString(ref _greenString, column, numChar);
                             break;
                         case 2:
-                            SetValOnString(ref _blueString, column, numChar);
+                            SetValueOnString(ref _blueString, column, numChar);
                             break;
                     }
 
@@ -116,6 +116,7 @@ internal class ColorSettingView : ComputerView {
                     UpdateViewScreen();
                     break;
                 }
+
                 if (_selectionHandler.HandleButtonPress(pressedButton) || _columnSelectionHandler.HandleButtonPress(pressedButton))
                     UpdateViewScreen();
                 break;

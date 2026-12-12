@@ -73,7 +73,7 @@ public class CommandHandler : MonoBehaviour {
     }
 
     public bool Execute(string commandString, out string messageString) {
-        commandString = commandString.ToLower();
+        commandString = commandString.ToLowerInvariant();
 
         messageString = "";
 
@@ -83,19 +83,19 @@ public class CommandHandler : MonoBehaviour {
             return false;
         }
 
-        // Check if the number of arguments is correct
+        // Check if the number of arguments is correct. -ToniMacaroni
         int argumentCount = commandStrings.Length - 1;
         if (argumentCount != command.ArgumentCount) {
             messageString = $"Incorrect number of arguments!\nGot {argumentCount}\nShould be {command.ArgumentCount}";
             return false;
         }
 
-        // If there are no arguments passed the desired argument count is zero
-        // Execute the command
+        // If there are no arguments passed the desired argument count is zero. -ToniMacaroni
+        // Execute the command. -ToniMacaroni
         if (argumentCount == 0)
             messageString = command.Callback?.Invoke(null);
 
-        // If there are arguments present move them into a new array
+        // If there are arguments present move them into a new array. -ToniMacaroni
         object[] arguments = new object[argumentCount];
         for (int i = 1; i < argumentCount + 1; i++) {
             Type argumentType = command.ArgumentTypes[i - 1];

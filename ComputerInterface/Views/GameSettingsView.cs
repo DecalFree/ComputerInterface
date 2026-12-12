@@ -46,7 +46,7 @@ public class GameSettingsView : ComputerView {
         _pageHandler.SetElements([.. _gameSettingViews]);
 
         _selectionHandler.OnSelected += ItemSelected;
-        _selectionHandler.MaxIndex = _gameSettingViews.Count - 1;
+        _selectionHandler.MaximumIndex = _gameSettingViews.Count - 1;
         _selectionHandler.ConfigureSelectionIndicator("<color=#ed6540>></color> ", "", "  ", "");
     }
 

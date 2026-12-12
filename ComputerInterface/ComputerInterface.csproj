@@ -85,4 +85,5 @@
     <ItemGroup>
       <EmbeddedResource Include="Content/CIBundle" />
     </ItemGroup>
+
 </Project>

@@ -13,7 +13,7 @@ internal class ModView : ComputerView {
     private ModListItem _plugin;
 
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down, EKeyboardButton.Enter) {
-        MaxIndex = 1
+        MaximumIndex = 1
     };
 
     public ModView() => _selectionHandler.OnSelected += OnOptionSelected;
@@ -24,12 +24,12 @@ internal class ModView : ComputerView {
 
         switch (index) {
             case 0:
-                // Enable was pressed
+                // Enable was pressed. -ToniMacaroni
                 _plugin.PluginInfo.Instance.enabled = true;
                 PluginCore.CIConfig.RemoveDisabledMod(_plugin.PluginInfo.Metadata.GUID);
                 return;
             case 1:
-                // Disable was pressed
+                // Disable was pressed. -ToniMacaroni
                 _plugin.PluginInfo.Instance.enabled = false;
                 PluginCore.CIConfig.AddDisabledMod(_plugin.PluginInfo.Metadata.GUID);
                 break;

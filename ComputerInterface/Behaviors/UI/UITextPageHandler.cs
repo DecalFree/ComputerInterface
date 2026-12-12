@@ -13,14 +13,14 @@ public class UITextPageHandler : UIPageHandler {
     public UITextPageHandler() { }
 
     /// <summary>
-    /// Sets the text for the pager
-    /// Lines are identified by \n
+    /// Sets the text for the pager.
+    /// Lines are identified by '\n'.
     /// </summary>
     /// <param name="text"></param>
     public void SetText(string text) => SetLines(text.Split('\n'));
 
     /// <summary>
-    /// Sets the lines of the pager
+    /// Sets the lines of the pager.
     /// </summary>
     /// <param name="lines"></param>
     public void SetLines(string[] lines) {
@@ -31,16 +31,16 @@ public class UITextPageHandler : UIPageHandler {
     }
 
     /// <summary>
-    /// Get the lines for the given page
+    /// Get the lines for the given page.
     /// </summary>
     /// <param name="page"></param>
     /// <returns></returns>
     public string[] GetLinesForPage(int page) {
         if (_lines == null)
-            Logging.Error("Lines are not set yet\nPlease set the lines first");
+            Logging.Error("Lines are not set yet. Please set the lines first.");
 
         int startIndex = EntriesPerPage * page;
-        ItemsOnScreen = Math.Min(EntriesPerPage, _lines.Length - startIndex);
+        ItemsOnScreen = Math.Min(EntriesPerPage, _lines!.Length - startIndex);
         string[] pageLines = new string[ItemsOnScreen];
         for (int i = 0; i < ItemsOnScreen; i++)
             pageLines[i] = _lines[startIndex + i];
@@ -49,20 +49,20 @@ public class UITextPageHandler : UIPageHandler {
     }
 
     /// <summary>
-    /// Get the lines for the current page
+    /// Get the lines for the current page.
     /// </summary>
     /// <returns></returns>
     public string[] GetLinesForCurrentPage() => GetLinesForPage(CurrentPage);
 
     /// <summary>
-    /// Get the text for the given page
+    /// Get the text for the given page.
     /// </summary>
     /// <param name="page"></param>
     /// <returns></returns>
     public string GetTextForPage(int page) => string.Join("\n", GetLinesForPage(page));
 
     /// <summary>
-    /// Get the text for the current page
+    /// Get the text for the current page.
     /// </summary>
     /// <returns></returns>
     public string GetTextForCurrentPage() => GetTextForPage(CurrentPage);

@@ -5,20 +5,20 @@ using UnityEngine;
 namespace ComputerInterface.Behaviors.UI;
 
 public class UIPageHandler {
-    public int CurrentPage { get; set; }
+    public int CurrentPage { get; protected set; }
 
     /// <summary>
-    /// Last Page (0 indexed)
+    /// Last Page (0 indexed).
     /// </summary>
     public int MaxPage { get; protected set; }
 
     /// <summary>
-    /// How many lines are allowed per page
+    /// How many lines are allowed per page.
     /// </summary>
     public int EntriesPerPage { get; set; }
 
     /// <summary>
-    /// How many elements are on the current page
+    /// How many elements are on the current page.
     /// </summary>
     public int ItemsOnScreen { get; protected set; }
 
@@ -37,13 +37,13 @@ public class UIPageHandler {
     private readonly EKeyboardButton _previousButton;
     private readonly EKeyboardButton _nextButton;
 
-    public UIPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) {
+    protected UIPageHandler(EKeyboardButton previousButton, EKeyboardButton nextButton) {
         _previousButton = previousButton;
         _nextButton = nextButton;
         _useButtons = true;
     }
 
-    public UIPageHandler() { }
+    protected UIPageHandler() { }
 
     public bool HandleButtonPress(EKeyboardButton keyboardButton) {
         if (!_useButtons)
@@ -63,7 +63,7 @@ public class UIPageHandler {
     }
 
     /// <summary>
-    /// Goes to the next page
+    /// Goes to the next page.
     /// </summary>
     /// <returns></returns>
     public void NextPage() {
@@ -72,7 +72,7 @@ public class UIPageHandler {
     }
 
     /// <summary>
-    /// Goes to the previous page
+    /// Goes to the previous page.
     /// </summary>
     /// <returns></returns>
     public void PreviousPage() {
@@ -81,10 +81,10 @@ public class UIPageHandler {
     }
 
     /// <summary>
-    /// Advances the page to the specidied line
+    /// Advances the page to the specified line.
     /// </summary>
     /// <param name="index"></param>
-    /// <returns>line number relative to the page</returns>
+    /// <returns>Line number relative to the page</returns>
     public int MovePageToIndex(int index) {
         int page = Mathf.FloorToInt((float)index / EntriesPerPage);
         CurrentPage = page;
@@ -92,8 +92,7 @@ public class UIPageHandler {
     }
 
     /// <summary>
-    /// Given the index of an item relative to the page
-    /// returns the absolute index
+    /// Given the index of an item relative to the page returns the absolute index.
     /// </summary>
     /// <param name="page"></param>
     /// <param name="itemIndex"></param>
@@ -101,8 +100,7 @@ public class UIPageHandler {
     public int GetAbsoluteIndex(int page, int itemIndex) => page * EntriesPerPage + itemIndex;
 
     /// <summary>
-    /// Given the index of an item relative to the page
-    /// returns the absolute index
+    /// Given the index of an item relative to the page returns the absolute index.
     /// </summary>
     /// <param name="itemIndex"></param>
     /// <returns></returns>

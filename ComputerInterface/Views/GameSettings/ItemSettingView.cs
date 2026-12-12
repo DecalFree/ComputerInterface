@@ -10,17 +10,17 @@ namespace ComputerInterface.Views.GameSettings;
 
 internal class ItemSettingView : ComputerView {
     private readonly UISelectionHandler _selectionHandler = new(EKeyboardButton.Up, EKeyboardButton.Down) {
-        MaxIndex = 1
+        MaximumIndex = 1
     };
 
     private float _instrumentVolume = 0.1f;
+
+    public ItemSettingView() => _selectionHandler.ConfigureSelectionIndicator($"<color=#{PrimaryColor}> ></color> ", "", "   ", "");
 
     private void UpdateState() {
         _selectionHandler.CurrentSelectionIndex = GameInterfaceService.ItemParticles ? 0 : 1;
         _instrumentVolume = GameInterfaceService.InstrumentVolume;
     }
-
-    public ItemSettingView() => _selectionHandler.ConfigureSelectionIndicator($"<color=#{PrimaryColor}> ></color> ", "", "   ", "");
 
     protected override string GetViewText() {
         StringBuilder stringBuilder = new();
@@ -51,8 +51,8 @@ internal class ItemSettingView : ComputerView {
                     return;
                 }
 
-                if (pressedButton.TryParseNumber(out int num)) {
-                    GameInterfaceService.InstrumentVolume = num;
+                if (pressedButton.TryParseNumber(out int number)) {
+                    GameInterfaceService.InstrumentVolume = number;
                     UpdateState();
                     UpdateViewScreen();
                 }

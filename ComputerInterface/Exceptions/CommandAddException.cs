@@ -2,4 +2,4 @@
 
 namespace ComputerInterface.Exceptions;
 
-public class CommandAddException(string commandName, string message) : Exception($"Error adding command {commandName}\n{message}");
+public class CommandAddException(string commandName, string errorMessage) : Exception($"Error adding Command: {commandName}\n{errorMessage}");

@@ -9,16 +9,16 @@ public class UISelectionHandler {
     public int CurrentSelectionIndex;
 
     /// <summary>
-    /// Min 0 indexed item
-    /// This can stay on 0
+    /// Min 0 indexed item.
+    /// This can stay on 0.
     /// </summary>
-    public int Min = 0;
+    public int MinimumIndex = 0;
 
     /// <summary>
-    /// Max 0 indexed item
-    /// e.g. If you have two items this should be 1
+    /// Max 0 indexed item.
+    /// e.g. If you have two items this should be 1.
     /// </summary>
-    public int MaxIndex { get; set; }
+    public int MaximumIndex { get; set; }
 
     private readonly EKeyboardButton _upButton;
     private readonly EKeyboardButton _downButton;
@@ -88,12 +88,12 @@ public class UISelectionHandler {
     public string GetIndicatedText(int index, string text) => GetIndicatedText(index, CurrentSelectionIndex, text);
 
     private void ClampSelection() {
-        if (CurrentSelectionIndex > MaxIndex) {
-            CurrentSelectionIndex = MaxIndex;
+        if (CurrentSelectionIndex > MaximumIndex) {
+            CurrentSelectionIndex = MaximumIndex;
             return;
         }
 
-        if (CurrentSelectionIndex < Min)
-            CurrentSelectionIndex = Min;
+        if (CurrentSelectionIndex < MinimumIndex)
+            CurrentSelectionIndex = MinimumIndex;
     }
 }

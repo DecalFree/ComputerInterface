@@ -7,13 +7,13 @@ using HarmonyLib;
 namespace ComputerInterface.Models;
 
 internal class ModListItem {
-    private readonly CIConfig _config;
+    private readonly CIConfig _ciConfig;
 
     public PluginInfo PluginInfo { get; }
     public bool IsSupported { get; }
 
-    public ModListItem(PluginInfo pluginInfo, CIConfig config) {
-        _config = config;
+    public ModListItem(PluginInfo pluginInfo, CIConfig ciConfig) {
+        _ciConfig = ciConfig;
         PluginInfo = pluginInfo;
         IsSupported = IsModSupported();
     }
@@ -26,12 +26,12 @@ internal class ModListItem {
 
     private void EnableMod() {
         PluginInfo.Instance.enabled = true;
-        _config.RemoveDisabledMod(PluginInfo.Metadata.GUID);
+        _ciConfig.RemoveDisabledMod(PluginInfo.Metadata.GUID);
     }
 
     private void DisableMod() {
         PluginInfo.Instance.enabled = false;
-        _config.AddDisabledMod(PluginInfo.Metadata.GUID);
+        _ciConfig.AddDisabledMod(PluginInfo.Metadata.GUID);
     }
 
     public void ToggleMod() {
