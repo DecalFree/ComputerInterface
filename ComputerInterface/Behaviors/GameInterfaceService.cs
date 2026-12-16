@@ -212,6 +212,15 @@ public static class GameInterfaceService {
 
     #endregion
 
+    #region Crossplay Services
+
+    public static bool Crossplay {
+        get => Computer.CrossplayEnabled;
+        set => Computer.InvokeMethod("SetCrossplayEnabled", value);
+    }
+
+    #endregion
+
     #region Troop Services
 
     public static bool IsInTroop => Computer.troopName != string.Empty;

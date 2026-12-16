@@ -32,6 +32,7 @@ public class GameSettingsView : ComputerView {
         new("Turn      ", typeof(TurnSettingView)),
         new("Microphone", typeof(MicrophoneSettingView)),
         new("Queue     ", typeof(QueueView)),
+        new("Crossplay ", typeof(CrossplaySettingView)),
         new("Troop     ", typeof(TroopView)),
         new("Group     ", typeof(GroupView)),
         new("Voice     ", typeof(VoiceSettingView)),
