@@ -12,7 +12,8 @@
     </PropertyGroup>
 
     <Target Name="CopyToPlugins" AfterTargets="Build">
-        <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(LoaderModsPath)/ToniMacaroni's Mods/Computer Interface/$(TargetName).$(Configuration).dll"/>
+        <Copy SourceFiles="$(TargetPath)"
+              DestinationFiles="$(LoaderModsPath)/ToniMacaroni's Mods/Computer Interface/$(TargetName).$(Configuration).dll" />
     </Target>
 
     <PropertyGroup Condition="'$(Configuration)' == 'BepInEx'">
@@ -42,22 +43,22 @@
             <HintPath>$(LoaderAssemblyPath)/0Harmony.dll</HintPath>
         </Reference>
         <Reference Include="AA.Mothership">
-          <HintPath>$(GameAssemblyPath)/AA.Mothership.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/AA.Mothership.dll</HintPath>
         </Reference>
         <Reference Include="Assembly-CSharp">
             <HintPath>$(GameAssemblyPath)/Assembly-CSharp.dll</HintPath>
         </Reference>
         <Reference Include="Newtonsoft.Json">
-          <HintPath>$(GameAssemblyPath)/Newtonsoft.Json.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/Newtonsoft.Json.dll</HintPath>
         </Reference>
         <Reference Include="PhotonUnityNetworking">
-          <HintPath>$(GameAssemblyPath)/PhotonUnityNetworking.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/PhotonUnityNetworking.dll</HintPath>
         </Reference>
         <Reference Include="Unity.TextMeshPro">
-          <HintPath>$(GameAssemblyPath)/Unity.TextMeshPro.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/Unity.TextMeshPro.dll</HintPath>
         </Reference>
         <Reference Include="Unity.XR.Interaction.Toolkit">
-          <HintPath>$(GameAssemblyPath)/Unity.XR.Interaction.Toolkit.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/Unity.XR.Interaction.Toolkit.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine">
             <HintPath>$(GameAssemblyPath)/UnityEngine.dll</HintPath>
@@ -66,24 +67,24 @@
             <HintPath>$(GameAssemblyPath)/UnityEngine.AssetBundleModule.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine.AudioModule">
-          <HintPath>$(GameAssemblyPath)/UnityEngine.AudioModule.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/UnityEngine.AudioModule.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine.CoreModule">
             <HintPath>$(GameAssemblyPath)/UnityEngine.CoreModule.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine.ImageConversionModule">
-          <HintPath>$(GameAssemblyPath)/UnityEngine.ImageConversionModule.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/UnityEngine.ImageConversionModule.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine.PhysicsModule">
-          <HintPath>$(GameAssemblyPath)/UnityEngine.PhysicsModule.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/UnityEngine.PhysicsModule.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine.UI">
-          <HintPath>$(GameAssemblyPath)/UnityEngine.UI.dll</HintPath>
+            <HintPath>$(GameAssemblyPath)/UnityEngine.UI.dll</HintPath>
         </Reference>
     </ItemGroup>
 
     <ItemGroup>
-      <EmbeddedResource Include="Content/CIBundle" />
+        <EmbeddedResource Include="Content/CIBundle" />
     </ItemGroup>
 
 </Project>
