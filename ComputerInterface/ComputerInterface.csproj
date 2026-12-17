@@ -12,8 +12,7 @@
     </PropertyGroup>
 
     <Target Name="CopyToPlugins" AfterTargets="Build">
-        <Copy SourceFiles="$(TargetPath)"
-              DestinationFiles="$(LoaderModsPath)/ToniMacaroni's Mods/Computer Interface/$(TargetName).$(Configuration).dll" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(LoaderModsPath)/ToniMacaroni's Mods/Computer Interface/$(TargetName).$(Configuration).dll" />
     </Target>
 
     <PropertyGroup Condition="'$(Configuration)' == 'BepInEx'">
